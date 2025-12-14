@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blue Christmas Letter for Coach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue-900: #050b1f;
+      --blue-800: #0b1e3f;
+      --blue-700: #0f2b60;
+      --blue-600: #1f4f93;
+      --blue-400: #63b3ff;
+      --blue-300: #9dd6ff;
+      --mist: #d7ecff;
+      --glass: rgba(19, 39, 80, 0.65);
+      --glow: 0 0 120px rgba(99, 179, 255, 0.35);
+      --shine: linear-gradient(120deg, rgba(99,179,255,0.14), rgba(157,214,255,0.1));
+      font-family: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(99,179,255,0.12), transparent 35%),
+                  radial-gradient(circle at 80% 10%, rgba(157,214,255,0.15), transparent 40%),
+                  linear-gradient(180deg, #071028 0%, #09142f 35%, #040914 100%);
+      color: #eaf6ff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 30% 30%, rgba(99,179,255,0.09), transparent 35%),
+                  radial-gradient(ellipse at 80% 70%, rgba(157,214,255,0.08), transparent 30%);
+      filter: blur(28px);
+      z-index: -1;
+    }
+
+    #root {
+      min-height: 100vh;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 52px 24px 72px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .grid-hero {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1.3fr 0.9fr;
+      align-items: center;
+    }
+
+    .hero-card {
+      padding: 30px;
+      border-radius: 28px;
+      background: linear-gradient(130deg, rgba(15, 43, 96, 0.82), rgba(7, 18, 40, 0.86));
+      border: 1px solid rgba(157,214,255,0.18);
+      box-shadow: var(--glow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: 26px;
+      background: linear-gradient(120deg, rgba(99,179,255,0.12), rgba(15,43,96,0));
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(157,214,255,0.35);
+      color: #9dd6ff;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(15,43,96,0.45);
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow span {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #9dd6ff, #63b3ff);
+      box-shadow: 0 0 14px rgba(99,179,255,0.8);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', 'Space Grotesk', serif;
+      font-size: clamp(34px, 4vw, 52px);
+      line-height: 1.05;
+      margin: 14px 0 12px;
+      color: #f2f7ff;
+    }
+
+    .lede {
+      color: #c8e4ff;
+      font-size: 18px;
+      line-height: 1.6;
+      max-width: 640px;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 14px 0 10px;
+    }
+
+    .btn {
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(157,214,255,0.5);
+      background: linear-gradient(135deg, rgba(99,179,255,0.25), rgba(15,43,96,0.8));
+      color: #eaf6ff;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 6px 28px rgba(3, 24, 54, 0.5);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px) scale(1.01);
+      border-color: rgba(157,214,255,0.9);
+      box-shadow: 0 12px 34px rgba(6, 33, 70, 0.65);
+    }
+
+    .btn.ghost {
+      background: rgba(7, 18, 40, 0.4);
+      color: #9dd6ff;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: #d8ecff;
+      border: 1px solid rgba(157,214,255,0.25);
+      background: rgba(13, 32, 68, 0.7);
+      box-shadow: inset 0 0 16px rgba(99,179,255,0.12);
+    }
+
+    .side-card {
+      background: linear-gradient(160deg, rgba(16, 58, 117, 0.68), rgba(6, 22, 52, 0.8));
+      border: 1px solid rgba(99,179,255,0.2);
+      border-radius: 24px;
+      padding: 24px;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .side-card h3 {
+      margin: 0;
+      font-size: 18px;
+      color: #d6e9ff;
+    }
+
+    .side-card p {
+      color: #b7d7ff;
+      margin: 10px 0 0;
+      line-height: 1.5;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(9, 26, 55, 0.72);
+      border: 1px solid rgba(157,214,255,0.18);
+      box-shadow: inset 0 0 22px rgba(99,179,255,0.08);
+    }
+
+    .stat .label {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+      color: #8abeee;
+    }
+
+    .stat .value {
+      font-size: 26px;
+      font-weight: 700;
+      margin-top: 4px;
+      color: #eaf6ff;
+    }
+
+    .section {
+      margin-top: 32px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section h2 {
+      font-size: 26px;
+      margin: 0;
+      color: #e7f3ff;
+      font-family: 'Playfair Display', 'Space Grotesk', serif;
+      letter-spacing: 0.01em;
+    }
+
+    .section small {
+      color: #a8ccf7;
+      font-size: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(6, 22, 52, 0.7);
+      border: 1px solid rgba(157,214,255,0.22);
+      color: #cfe7ff;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .badge .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #63b3ff, #9dd6ff);
+      box-shadow: 0 0 10px rgba(99,179,255,0.8);
+    }
+
+    .letter-card {
+      padding: 24px;
+      border-radius: 20px;
+      border: 1px solid rgba(157,214,255,0.2);
+      background: linear-gradient(135deg, rgba(7, 20, 46, 0.85), rgba(11, 30, 63, 0.9));
+      box-shadow: 0 14px 50px rgba(4, 12, 30, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 10%, rgba(99,179,255,0.12), transparent 35%),
+                  radial-gradient(circle at 90% 30%, rgba(157,214,255,0.1), transparent 40%);
+      pointer-events: none;
+    }
+
+    .letter-body {
+      position: relative;
+      z-index: 1;
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px dashed rgba(157,214,255,0.35);
+      background: rgba(6, 16, 35, 0.6);
+      color: #dfeeff;
+      line-height: 1.7;
+      font-size: 16px;
+      white-space: pre-wrap;
+      min-height: 260px;
+    }
+
+    .letter-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 18px;
+    }
+
+    .note-box {
+      background: rgba(7, 18, 40, 0.75);
+      border: 1px solid rgba(157,214,255,0.25);
+      padding: 18px;
+      border-radius: 16px;
+      color: #b8d7ff;
+      line-height: 1.5;
+      box-shadow: inset 0 0 24px rgba(99,179,255,0.1);
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(99,179,255,0.15);
+      border: 1px solid rgba(157,214,255,0.3);
+      color: #cfe7ff;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      font-size: 13px;
+    }
+
+    .card-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    }
+
+    .card {
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(157,214,255,0.2);
+      background: linear-gradient(140deg, rgba(9, 26, 55, 0.82), rgba(6, 17, 37, 0.9));
+      box-shadow: inset 0 0 18px rgba(99,179,255,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card h3 {
+      margin: 4px 0;
+      font-size: 18px;
+      color: #e6f3ff;
+    }
+
+    .card p {
+      margin: 8px 0 0;
+      color: #b6d6ff;
+      line-height: 1.5;
+    }
+
+    .card .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      background: rgba(99,179,255,0.12);
+      border: 1px solid rgba(157,214,255,0.35);
+      color: #9dd6ff;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .timeline-card {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(6, 18, 40, 0.8);
+      border: 1px solid rgba(157,214,255,0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timeline-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(99,179,255,0.12), transparent);
+      pointer-events: none;
+    }
+
+    .timeline-card h4 {
+      margin: 0 0 6px;
+      color: #e6f3ff;
+      font-size: 17px;
+    }
+
+    .timeline-card span {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(99,179,255,0.15);
+      border: 1px solid rgba(157,214,255,0.24);
+      color: #cde5ff;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+    }
+
+    .cta {
+      margin-top: 26px;
+      padding: 24px;
+      border-radius: 20px;
+      background: linear-gradient(120deg, rgba(10, 34, 68, 0.9), rgba(19, 63, 120, 0.75));
+      border: 1px solid rgba(157,214,255,0.32);
+      box-shadow: 0 10px 40px rgba(2, 14, 32, 0.6);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cta h3 {
+      margin: 0;
+      font-size: 22px;
+      color: #e8f4ff;
+    }
+
+    .cta p {
+      margin: 8px 0 0;
+      color: #b8d7ff;
+      line-height: 1.5;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99,179,255,0.55), rgba(7, 18, 40, 0));
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .flake {
+      position: absolute;
+      top: -10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(223, 241, 255, 0.85);
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+      15% { opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(157,214,255,0.35), transparent);
+      margin: 18px 0;
+    }
+
+    .accent-line {
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(99,179,255,0.1), rgba(157,214,255,0.65), rgba(99,179,255,0.1));
+      border-radius: 999px;
+      margin: 8px 0 14px;
+    }
+
+    .tiny {
+      font-size: 13px;
+      color: #9fc8f4;
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 960px) {
+      .grid-hero {
+        grid-template-columns: 1fr;
+      }
+      .cta {
+        grid-template-columns: 1fr;
+      }
+      .letter-grid {
+        grid-template-columns: 1fr;
+      }
+      .page {
+        padding: 36px 18px 52px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      h1 {
+        font-size: 32px;
+      }
+      .hero-card, .letter-card, .side-card, .card, .cta {
+        padding: 18px;
+      }
+      .btn {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+        display: inline-flex;
+      }
+      .hero-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script crossorigin src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useMemo, useState } = React;
+
+    const letterDraft = `Dear Coach,
+
+As the snow hushes the noise of the year, I'm pausing to recognize the way your guidance has shaped this season. The early mornings, the steady counsel, and the belief you've loaned me when mine felt thin have all added up to something rare and bright.
+
+This blue Christmas feels like a calm night sky: wide, steady, and full of small lights. That's what your coaching has been—constellations to navigate by. I've felt the difference in every stride, every rep, and every decision to push a little further.
+
+We'll layer new goals on top of this season soon, but for tonight I'm simply grateful. Thank you for the patience, the push, and the craft you bring. The next chapter already feels warmer because of you.
+
+With gratitude,
+[Your Name]`;
+
+    const Snow = () => {
+      const flakes = useMemo(() => {
+        return Array.from({ length: 70 }).map((_, i) => {
+          const size = (Math.random() * 6) + 2;
+          const duration = (Math.random() * 6) + 7;
+          const delay = Math.random() * -8;
+          const left = Math.random() * 100;
+          const blur = Math.random() * 3;
+          const opacity = 0.4 + Math.random() * 0.45;
+          return { id: i, size, duration, delay, left, blur, opacity };
+        });
+      }, []);
+
+      return (
+        <div className="snow">
+          {flakes.map(flake => (
+            <span
+              key={flake.id}
+              className="flake"
+              style={{
+                width: `${flake.size}px`,
+                height: `${flake.size}px`,
+                left: `${flake.left}%`,
+                animationDuration: `${flake.duration}s`,
+                animationDelay: `${flake.delay}s`,
+                filter: `blur(${flake.blur}px)`,
+                opacity: flake.opacity
+              }}
+            />
+          ))}
+        </div>
+      );
+    };
+
+    const AccentOrb = ({ size, top, left, opacity }) => (
+      <span
+        className="orb"
+        style={{
+          width: size,
+          height: size,
+          top,
+          left,
+          opacity
+        }}
+        aria-hidden="true"
+      />
+    );
+
+    const SectionTitle = ({ title, note }) => (
+      <div className="section-header">
+        <h2>{title}</h2>
+        <small>{note}</small>
+      </div>
+    );
+
+    const App = () => {
+      const [copied, setCopied] = useState(false);
+
+      const copyLetter = async () => {
+        try {
+          await navigator.clipboard.writeText(letterDraft);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2200);
+        } catch (err) {
+          alert("Copy not available in this browser, but you can highlight the letter and copy manually.");
+        }
+      };
+
+      return (
+        <div className="page">
+          <Snow />
+          <AccentOrb size="420px" top="-120px" left="-80px" opacity={0.28} />
+          <AccentOrb size="320px" top="60%" left="80%" opacity={0.16} />
+          <AccentOrb size="220px" top="40%" left="12%" opacity={0.12} />
+
+          <div className="grid-hero">
+            <div className="hero-card">
+              <div className="eyebrow"><span></span> Blue Christmas letter</div>
+              <h1>For the coach who turned the season into a constellation</h1>
+              <p className="lede">
+                A winter letter designed to glow in blue. Swap the words with your own note and share
+                it with the coach who made the year steadier, braver, and brighter.
+              </p>
+              <div className="hero-actions">
+                <button className="btn" onClick={copyLetter}>{copied ? "Copied!" : "Copy placeholder letter"}</button>
+                <a className="btn ghost" href="#letter">Jump to letter area</a>
+              </div>
+              <div className="chip-row" aria-label="letter vibes">
+                <div className="chip">Calm night energy</div>
+                <div className="chip">Deep blues, frost edges</div>
+                <div className="chip">Handwritten sincerity</div>
+                <div className="chip">Coach-first gratitude</div>
+              </div>
+              <div className="stat-grid">
+                <div className="stat">
+                  <div className="label">Tone</div>
+                  <div className="value">Warm & steady</div>
+                </div>
+                <div className="stat">
+                  <div className="label">Theme</div>
+                  <div className="value">Blue Christmas</div>
+                </div>
+                <div className="stat">
+                  <div className="label">CTA</div>
+                  <div className="value">Insert your letter</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="side-card">
+              <div className="badge"><span className="dot" /> Coach Spotlight</div>
+              <h3>A letter that feels like the calm after snowfall</h3>
+              <p>Keep the quiet glow while you swap in your own words. The layout is ready for heartfelt gratitude, winter metaphors, and a dash of future goals.</p>
+              <div className="divider"></div>
+              <div className="tiny">Tip: paste your message into the letter area, then share a screenshot or print.</div>
+            </div>
+          </div>
+
+          <section id="letter" className="section">
+            <SectionTitle title="Your Letter Canvas" note="Replace the text below with your own message" />
+            <div className="letter-card">
+              <div className="letter-grid">
+                <div>
+                  <div className="pill">Ink-ready area</div>
+                  <div className="accent-line" aria-hidden="true"></div>
+                  <div className="letter-body">{letterDraft}</div>
+                </div>
+                <div className="note-box">
+                  <strong style={{color: '#e6f3ff'}}>Personalize in seconds:</strong>
+                  <ul style={{paddingLeft: '18px', margin: '10px 0 0', lineHeight: '1.5', color: '#cde5ff'}}>
+                    <li>Start with a vivid winter moment you both shared.</li>
+                    <li>Mention one coaching habit that shaped your season.</li>
+                    <li>Point to a milestone you hit because of their guidance.</li>
+                    <li>End with a future promise: next season, next level.</li>
+                  </ul>
+                  <div className="divider"></div>
+                  <p style={{margin: '0'}}>Need a faster swap? Hit "Copy placeholder" above and paste it wherever you like.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="section">
+            <SectionTitle title="Moments to Celebrate" note="Highlight what your coach made possible" />
+            <div className="card-grid">
+              <div className="card">
+                <div className="tag">Breakthrough night</div>
+                <h3>Under-the-lights session</h3>
+                <p>That late practice where pacing finally clicked, and everything slowed down into control.</p>
+              </div>
+              <div className="card">
+                <div className="tag">Consistency</div>
+                <h3>Morning rhythm</h3>
+                <p>The ritual of showing up—coffee, stretch, game plan—turned into a season-long heartbeat.</p>
+              </div>
+              <div className="card">
+                <div className="tag">Mindset shift</div>
+                <h3>Confidence huddle</h3>
+                <p>A quick pep talk that rebuilt belief right before the biggest test. It stuck all year.</p>
+              </div>
+            </div>
+          </section>
+
+          <section className="section">
+            <SectionTitle title="Season constellation" note="Use this as a quick recap strip" />
+            <div className="timeline">
+              <div className="timeline-card">
+                <span>Preseason spark</span>
+                <h4>Blueprint & buy-in</h4>
+                <p style={{color:'#b8d7ff'}}>You both agreed on the plan and the season snapped into focus.</p>
+              </div>
+              <div className="timeline-card">
+                <span>Mid-season frost</span>
+                <h4>Resilience week</h4>
+                <p style={{color:'#b8d7ff'}}>Adjustments, patience, and sharper form under pressure.</p>
+              </div>
+              <div className="timeline-card">
+                <span>Final push</span>
+                <h4>Peak performance</h4>
+                <p style={{color:'#b8d7ff'}}>The routine became muscle memory; the results followed.</p>
+              </div>
+              <div className="timeline-card">
+                <span>Next horizon</span>
+                <h4>Looking forward</h4>
+                <p style={{color:'#b8d7ff'}}>Carry the blue calm into the new year with refreshed goals.</p>
+              </div>
+            </div>
+          </section>
+
+          <section className="cta">
+            <div>
+              <div className="badge"><span className="dot" /> Ready when you are</div>
+              <h3>Paste your letter, send the glow</h3>
+              <p>Drop your own words into the letter area, export as a PDF, or take a screenshot. Keep the blues and the soft light intact.</p>
+            </div>
+            <div style={{display:'flex', gap:'10px', flexWrap:'wrap', justifyContent:'flex-end'}}>
+              <a className="btn ghost" href="#letter">Scroll to letter</a>
+              <button className="btn" onClick={copyLetter}>{copied ? "Copied!" : "Copy placeholder letter"}</button>
+            </div>
+          </section>
+        </div>
+      );
+    };
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
